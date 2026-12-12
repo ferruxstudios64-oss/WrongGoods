@@ -1,92 +1,102 @@
+import type {Metadata} from 'next';
 import Link from 'next/link';
-import {ArrowUpRight} from 'lucide-react';
+import {ArrowDown,ArrowUpRight} from 'lucide-react';
 import {LaunchSignup} from '@/components/customer-forms';
 
+const listing='https://wronggoods.itch.io/british-depot-signs';
+const listingUrl=(content:string)=>`${listing}?utm_source=wronggoods.com&utm_medium=referral&utm_campaign=british_depot_signs&utm_content=${content}`;
+
+export const metadata:Metadata={
+  title:{absolute:'WrongGoods | British Depot Signs and fictional brand assets'},
+  description:'Nine weathered 3D signs for a believable British depot. Try the free Goods In sign or get British Depot Signs Vol. 01 on itch.io. See what WrongGoods is making next.',
+  alternates:{canonical:'/'},
+  openGraph:{
+    title:'WrongGoods | British Depot Signs Vol. 01',
+    description:'Nine 3D signs from one fictional British depot. Available now, with a free Goods In sample.',
+    url:'/',
+    images:[{url:'/images/depot/goods-in.webp',width:960,height:1200,alt:'Goods In at the fictional Keldmere depot before dawn'}]
+  }
+};
+
 export default function Home(){
-  return <main id="main">
-    <section className="home-hero prelaunch-hero">
-      <div className="home-hero-copy">
-        <p className="eyebrow">INDEPENDENT WORLD-BUILDING ASSET LABEL</p>
-        <h1>FICTIONAL<br/>WORLDS<span>need real brands.</span></h1>
-        <p className="home-intro">WrongGoods builds fictional brand systems and production-ready graphic assets designed to live quietly inside games, film, television and virtual environments.</p>
-        <div className="hero-actions">
-          <a className="button" href="#upcoming">See what’s coming <ArrowUpRight size={18}/></a>
-          <Link className="text-link" href="/about">What is WrongGoods?</Link>
+  return <main id="main" className="wg-home-release">
+    <section className="wg-release-hero" id="available" aria-labelledby="depot-heading">
+      <div className="wg-release-copy">
+        <p className="eyebrow release-status"><span aria-hidden="true"/> Available now / Vol. 01</p>
+        <h1 id="depot-heading"><span>British</span><span>Depot Signs.</span></h1>
+        <p className="wg-release-kicker">The first shift starts here.</p>
+        <p className="wg-release-intro">Nine weathered 3D signs from one fictional British loading yard. From Goods In to the staff door, they look like they’ve all been bolted to the same depot.</p>
+        <div className="wg-release-actions">
+          <a className="button" href={listingUrl('hero_pack')}>Get the pack on itch.io <ArrowUpRight size={18} aria-hidden="true"/></a>
+          <a className="text-link" href="#free-sample">Try Goods In free <ArrowDown size={15} aria-hidden="true"/></a>
         </div>
-        <p className="home-note">The storefront stays closed until the first file is genuinely ready to ship.</p>
+        <p className="wg-spec-line">$4.99 USD <span aria-hidden="true">/</span> GLB · PNG · BLENDER</p>
       </div>
-      <div className="prelaunch-panel" aria-label="WrongGoods release status">
-        <span className="asset-stamp">PRE-LAUNCH / BUILDING THE FIRST WORLD</span>
-        <div className="prelaunch-panel-copy">
-          <p className="eyebrow">EVIDENCE FILE 001</p>
-          <strong>DAYSHIFT</strong>
-          <p>A British neighbourhood convenience-store world being built from fascia to receipt.</p>
-          <span>STORE STATUS / CLOSED UNTIL RELEASE 001</span>
-        </div>
+      <figure className="wg-release-art">
+        <img src="/images/depot/goods-in.webp" width="960" height="1200" alt="A driver follows the blue Goods In arrow into Keldmere’s rain-soaked yard before dawn." fetchPriority="high"/>
+        <figcaption><span>05:42 / Before Six at Keldmere</span><span>AI-assisted campaign still</span></figcaption>
+      </figure>
+    </section>
+
+    <section id="free-sample" className="wg-release-sample" aria-labelledby="sample-heading">
+      <div>
+        <p className="eyebrow">01 / Free download</p>
+        <h2 id="sample-heading">ONE SIGN.<br/>NO GUESSWORK.</h2>
+        <p>Try the right-arrow Goods In sign in your own scene. The free sample includes the same GLB and transparent PNG you’ll get in the full pack.</p>
+      </div>
+      <div className="wg-sample-action">
+        <a className="button" href={listingUrl('free_sample')}>Get the free sample on itch.io <ArrowUpRight size={18} aria-hidden="true"/></a>
+        <p>Look for <strong>Download demo</strong> below Purchase. No purchase required.</p>
       </div>
     </section>
 
-    <section className="manifest-strip" aria-label="WrongGoods disciplines">
-      <span>BRAND SYSTEMS</span><i>/</i><span>PACKAGING</span><i>/</i><span>SIGNAGE</span><i>/</i><span>DOCUMENTS</span><i>/</i><span>GRAPHIC PROPS</span>
+    <section id="pack" className="wg-release-manifest" aria-labelledby="pack-heading">
+      <div className="wg-pack-copy">
+        <p className="eyebrow">02 / Release manifest</p>
+        <h2 id="pack-heading">WHAT’S IN<br/>THE PACK.</h2>
+        <p>Goods In and Despatch in both directions, Loading Bays 03 and 04, Drivers Report to Gatehouse, Staff Entrance and Yard Gate 02.</p>
+        <dl><div><dt>10</dt><dd>GLBs, including one reusable wall fixing</dd></div><div><dt>09</dt><dd>Transparent PNG sign faces</dd></div><div><dt>01</dt><dd>Editable Blender file with packed textures</dd></div></dl>
+        <p className="wg-detail">Verified imports in Blender 4.3 and Godot 4.7. Other engines untested. Includes a quick-start guide and licence for personal and commercial projects. Vehicles and environments aren’t included.</p>
+        <a className="text-link" href={listingUrl('manifest_pack')}>See the full pack on itch.io <ArrowUpRight size={15} aria-hidden="true"/></a>
+      </div>
+      <figure className="wg-pack-figure">
+        <img src="/images/depot/pack-inventory.webp" width="1150" height="995" alt="Pack inventory showing the nine included signs in blue, yellow, green and red and a zinc wall fixing." loading="lazy"/>
+        <figcaption>Actual assets / Blender render</figcaption>
+      </figure>
     </section>
 
-    <section className="home-statement" id="idea">
-      <div><p className="eyebrow">WHAT WRONGGOODS DOES</p><h2>BACKGROUND DETAIL.<br/><em>Foreground thinking.</em></h2></div>
-      <div className="statement-copy">
-        <p className="statement-lead">The shop at the end of the street. The packet on a shelf. The receipt left on a counter.</p>
-        <p>Believable worlds are full of visual systems most people never consciously inspect. WrongGoods builds those systems in full: identity, packaging, signage, paperwork, environmental graphics and the small things that make an invented place feel occupied.</p>
-        <div className="tone-pair">
-          <article><span>01 / SYSTEMS</span><h3>Not one-off props.</h3><p>Each release is designed as a connected world with rules, variants and enough depth to survive repeated use.</p></article>
-          <article><span>02 / PRODUCTION</span><h3>Made to be used.</h3><p>Final releases are organised as practical production assets rather than presentation-only mockups.</p></article>
-        </div>
+    <section className="wg-field-notes" aria-labelledby="field-heading">
+      <div className="wg-field-head"><div><p className="eyebrow">03 / Field notes</p><h2 id="field-heading">BEFORE SIX<br/>AT KELDMERE.</h2></div><p>The paperwork goes through first.<br/>Someone’s brought their own tea.</p></div>
+      <div className="wg-field-grid">
+        <figure><img src="/images/depot/gatehouse.webp" width="640" height="800" loading="lazy" alt="A driver passes a docket through the open Keldmere gatehouse hatch beside the registration sign."/><figcaption>01 / The gatehouse</figcaption></figure>
+        <figure><img src="/images/depot/staff-entrance.webp" width="640" height="800" loading="lazy" alt="A worker in orange hi-vis carries a metal flask through the marked Staff Entrance."/><figcaption>02 / Staff entrance</figcaption></figure>
       </div>
+      <p className="wg-detail">AI-assisted campaign scenes set in a fictional depot, not previews of included environments.</p>
     </section>
 
-    <section className="upcoming" id="upcoming">
-      <div className="section-heading">
-        <div><p className="eyebrow">WHAT’S COMING</p><h2>THE FIRST FILES.</h2></div>
-        <p>Work is shown while it is being built. Nothing is sold until the release is complete.</p>
-      </div>
-      <div className="upcoming-grid">
-        <article className="upcoming-primary">
-          <div className="upcoming-code"><span>WG-EF-001</span><span>IN DEVELOPMENT</span></div>
-          <div className="upcoming-title"><p className="eyebrow">NEIGHBOURHOOD RETAIL / STRAIGHT-FACED</p><h3>DAYSHIFT</h3></div>
-          <p>A fictional British corner-shop system covering storefront identity, shelf communication, carrier bags, receipts, food-to-go, notices, packaging and the everyday graphic material around the shop.</p>
-          <div className="upcoming-scope"><span>FASCIA</span><span>SHELF</span><span>PACKAGING</span><span>PRINT</span><span>FOOD-TO-GO</span><span>DOCUMENTS</span></div>
-        </article>
-        <article className="upcoming-next">
-          <span className="eyebrow">FUTURE EVIDENCE FILES</span>
-          <h3>Different worlds.<br/>Same standard.</h3>
-          <p>Future releases will move beyond retail into other believable fictional organisations, products, places and systems. Each one will be built deeply enough to populate a scene rather than decorate a mockup.</p>
-          <span className="upcoming-status">NEXT FILE / NOT ANNOUNCED</span>
-        </article>
-      </div>
+    <section className="wg-tools-teaser" aria-labelledby="tools-heading">
+      <div><p className="eyebrow">04 / Free tools</p><h2 id="tools-heading">THE WORKBENCH.</h2><p>Check a decal’s transparency, pad it to a power-of-two size and export it as a PNG. No upload, no account.</p></div>
+      <a href="/workbench" className="button">Open Texture Bench <ArrowUpRight size={18} aria-hidden="true"/></a>
     </section>
 
-    <section className="audience" id="audience">
-      <div><p className="eyebrow">WHO IT’S FOR</p><h2>WORLD-BUILDERS<br/>WHO NOTICE THE SMALL STUFF.</h2></div>
-      <div className="audience-grid">
-        <article><span>01</span><h3>Games &amp; environments</h3><p>Studios, environment artists and indie teams building streets, interiors and spaces that need convincing graphic life.</p></article>
-        <article><span>02</span><h3>Film &amp; television</h3><p>Art departments, production designers and graphic-prop teams needing fictional systems that hold together across a set.</p></article>
-        <article><span>03</span><h3>Virtual production</h3><p>Teams filling digital environments with brands, signs, documents and products that can sit naturally in-frame.</p></article>
-        <article><span>04</span><h3>Concept &amp; pitch work</h3><p>Creators who need an invented world to feel established before the first frame is shot or the first level is played.</p></article>
+    <section className="wg-release-next" id="upcoming" aria-labelledby="next-heading">
+      <div className="wg-next-copy" id="idea">
+        <p className="eyebrow">05 / In development</p>
+        <h2 id="next-heading">WHAT’S<br/>TAKING SHAPE.</h2>
+        <p>WrongGoods builds the details that make an invented place feel occupied: its signs, its packaging and the paperwork nobody reads.</p>
+        <div className="wg-next-card"><p className="eyebrow">In development / Not yet for sale</p><h3>DAYSHIFT.</h3><p>A fictional British corner shop, from the fascia outside to the receipts left on the counter. No release date announced.</p></div>
+        <Link className="text-link" href="/about">About the label <ArrowUpRight size={15} aria-hidden="true"/></Link>
       </div>
-    </section>
-
-    <section className="method">
-      <p className="eyebrow">THE WRONGGOODS METHOD</p>
-      <div className="method-grid">
-        <article><span>01</span><h3>BUILD THE WORLD.</h3><p>Define the visual logic, language, materials and rules that make the fictional organisation believable.</p></article>
-        <article><span>02</span><h3>MAKE THE GOODS.</h3><p>Extend that logic into the physical and graphic material that would naturally exist around it.</p></article>
-        <article><span>03</span><h3>SHIP THE FILES.</h3><p>Release the finished system with clear formats, documentation, licensing and practical production use in mind.</p></article>
-      </div>
+      <figure className="wg-next-art">
+        <img src="/images/dayshift.webp" width="1536" height="1024" loading="lazy" alt="Concept image of DAYSHIFT, a fictional British neighbourhood convenience shop."/>
+        <figcaption>DAYSHIFT / AI-assisted concept study</figcaption>
+      </figure>
     </section>
 
     <LaunchSignup/>
-
-    <section className="contact-strip">
+    <section className="contact-strip" id="audience">
       <div><span className="eyebrow">DIRECT LINE / NO HOLD MUSIC</span><h2>BUILDING SOMETHING<br/>THAT DOESN’T EXIST?</h2></div>
-      <Link className="button dark" href="/contact">Tell us about it <ArrowUpRight size={18}/></Link>
+      <Link className="button dark" href="/contact">Tell us about it <ArrowUpRight size={18} aria-hidden="true"/></Link>
     </section>
   </main>
 }
