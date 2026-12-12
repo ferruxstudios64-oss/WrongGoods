@@ -95,11 +95,13 @@ export function MaterialPacker(){
       <h3>Pack a glTF ORM map</h3>
       <p className="wg-tool-help">Add opaque grayscale PNG, JPEG or WebP maps. Each map must have the same dimensions. Max 2048 px per side.</p>
       <div className="wg-mask-stack">{slots.map(({key,letter,label,fallback})=><div key={key} className="wg-mask-row">
-        <label htmlFor={`mask-${key}`}><span className={`wg-mask-letter ${key}`}>{letter}</span> {label}</label>
-        <input id={`mask-${key}`} type="file" accept="image/png,image/jpeg,image/webp" disabled={busy} onChange={e=>{void read(key,e.currentTarget.files?.[0]);e.currentTarget.value=''}}/>
-        <p>{maps[key]?`${maps[key].name} · ${maps[key].w} × ${maps[key].h}`:`Empty → ${fallback===255?'white':'black'}`}</p>
+        <div className="wg-mask-heading"><span className={`wg-mask-letter ${key}`} aria-hidden="true">{letter}</span>{label}</div>
+        <label className="wg-mask-pick" htmlFor={`mask-${key}`} aria-label={`Choose ${label} map`}>{maps[key]?'Replace':'Choose map'}</label>
+        <input id={`mask-${key}`} aria-label={`Choose ${label} map`} type="file" accept="image/png,image/jpeg,image/webp" disabled={busy} onChange={e=>{void read(key,e.currentTarget.files?.[0]);e.currentTarget.value=''}}/>
+        <p className="wg-mask-name">{maps[key]?`${maps[key].name} · ${maps[key].w} × ${maps[key].h}`:`Empty → ${fallback===255?'white':'black'}`}</p>
         {maps[key]&&<button type="button" className="text-link" onClick={()=>setMaps(prev=>({...prev,[key]:undefined}))} aria-label={`Remove ${label}`}>Remove</button>}
       </div>)}</div>
+      {canPack&&<p className="wg-active-file">Output · {w} × {h} px</p>}
       <label className="wg-bench-check"><input type="checkbox" checked={invert} onChange={e=>setInvert(e.currentTarget.checked)}/> Green input is smoothness; invert it to roughness</label>
       <div className="wg-tool-actions"><button className="button" type="button" disabled={!canPack||busy} onClick={save}>Export ORM PNG</button><button className="text-link" type="button" disabled={busy} onClick={demo}>Try demo maps</button></div>
       {error&&<p role="alert" className="wg-bench-error">{error}</p>}
@@ -107,7 +109,7 @@ export function MaterialPacker(){
       <p role="status">{busy?'Reading map…':status}</p>
     </div>
     <div className="wg-bench-stage">
-      <label htmlFor="orm-view">Preview</label><select id="orm-view" value={view} onChange={e=>setView(e.currentTarget.value as View)}>{Object.entries(labels).map(([v,label])=><option key={v} value={v}>{label}</option>)}</select>
+      <div className="wg-preview-toolbar"><strong>Channel preview</strong><div><label htmlFor="orm-view">View</label><select id="orm-view" value={view} onChange={e=>setView(e.currentTarget.value as View)}>{Object.entries(labels).map(([v,label])=><option key={v} value={v}>{label}</option>)}</select></div></div>
       <div className="wg-bench-preview dark">{canPack?<canvas ref={ref} role="img" aria-label={`${labels[view]} preview, ${w} by ${h} pixels`}/>:<p>{same?'Add a map or load the demo.':'Match map dimensions to preview.'}</p>}</div>
       <p className="wg-tool-help">The output is data, not colour artwork. Import without sRGB conversion. This preset is glTF ORM, not a Unity HDRP mask map.</p>
     </div>

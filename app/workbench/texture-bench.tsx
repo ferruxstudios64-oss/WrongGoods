@@ -76,21 +76,24 @@ export function TextureBench(){
     <div className="wg-bench-controls"
       onDragOver={e=>{e.preventDefault();e.dataTransfer.dropEffect='copy'}}
       onDrop={e=>{e.preventDefault();void choose(e.dataTransfer.files[0])}}>
-      <label htmlFor="texture-file"><strong>Drop a texture here or choose a file</strong><span>PNG, JPEG or WebP · up to 16 MiB and 4096 × 4096 px</span></label>
-      <input id="texture-file" type="file" accept="image/png,image/jpeg,image/webp" disabled={busy} onChange={e=>{void choose(e.currentTarget.files?.[0]);e.currentTarget.value=''}}/>
-      <button type="button" className="text-link" onClick={example} disabled={busy}>Try our Goods In decal</button>
-      <p role="status">{busy?'Reading image…':status}</p>
+      <div className="wg-picker">
+        <label htmlFor="texture-file"><strong>{asset?'Replace image':'Choose an image'}</strong><span>or drop it here · PNG, JPEG or WebP · up to 4096 px</span></label>
+        <input id="texture-file" type="file" accept="image/png,image/jpeg,image/webp" disabled={busy} onChange={e=>{void choose(e.currentTarget.files?.[0]);e.currentTarget.value=''}}/>
+      </div>
+      <div className="wg-tool-actions wg-picker-actions"><button type="button" className="text-link" onClick={example} disabled={busy}>Try our Goods In decal</button>{asset&&<button type="button" className="text-link" disabled={busy} onClick={()=>{current.current?.bitmap.close();current.current=null;setAsset(null);setStatus('');setError('')}}>Clear image</button>}</div>
+      {asset&&<p className="wg-active-file" title={asset.name}>{asset.name}</p>}
+      <p role="status" className={status.startsWith('Loaded ')&&!busy?'sr-only':undefined}>{busy?'Reading image…':status}</p>
       {error&&<p className="wg-bench-error" role="alert">{error}</p>}
       {asset&&<>
-        <dl className="wg-bench-spec"><div><dt>Input</dt><dd>{width} × {height} px · {size(asset.bytes)}</dd></div><div><dt>Transparency</dt><dd>{asset.alpha? `${(100*asset.alpha/(width*height)).toFixed(2)}% of pixels`:'No transparent pixels'}</dd></div><div><dt>Power of two</dt><dd>{pot(width)===width&&pot(height)===height?'Both dimensions':'Not both dimensions'}</dd></div><div><dt>Output</dt><dd>{outW} × {outH} px{offsetX||offsetY?` · artwork offset ${offsetX}, ${offsetY} px`:''}</dd></div></dl>
         <label className="wg-bench-check"><input type="checkbox" checked={padding} onChange={e=>setPadding(e.currentTarget.checked)}/> Pad to the next power of two on each axis</label>
         <button type="button" className="button" onClick={download}>Export transparent PNG <Download size={16} aria-hidden="true"/></button>
+        <dl className="wg-bench-spec"><div><dt>Input</dt><dd>{width} × {height} px · {size(asset.bytes)}</dd></div><div><dt>Transparency</dt><dd>{asset.alpha? `${(100*asset.alpha/(width*height)).toFixed(2)}% of pixels`:'No transparent pixels'}</dd></div><div><dt>Power of two</dt><dd>{pot(width)===width&&pot(height)===height?'Both dimensions':'Not both dimensions'}</dd></div><div><dt>Output</dt><dd>{outW} × {outH} px{offsetX||offsetY?` · artwork offset ${offsetX}, ${offsetY} px`:''}</dd></div></dl>
       </>}
     </div>
     <div className="wg-bench-stage">
-      <label htmlFor="texture-background">Preview background</label>
-      <select id="texture-background" value={background} onChange={e=>setBackground(e.currentTarget.value)}><option value="check">Checkerboard</option><option value="dark">Dark</option><option value="light">Light</option></select>
-      <div className={`wg-bench-preview ${background}`}>{asset?<canvas ref={preview} role="img" aria-label={`Preview of ${asset.name}, ${outW} by ${outH} output pixels`}/>:<p>Your texture will appear here.</p>}</div>
+      <div className="wg-preview-toolbar"><strong>Output preview</strong><div><label htmlFor="texture-background">Background</label>
+      <select id="texture-background" value={background} onChange={e=>setBackground(e.currentTarget.value)}><option value="check">Checkerboard</option><option value="dark">Dark</option><option value="light">Light</option></select></div></div>
+      <div className={`wg-bench-preview ${background}`}>{asset?<canvas ref={preview} role="img" aria-label={`Preview of ${asset.name}, ${outW} by ${outH} output pixels`}/>:<p>Add an image or try the sample to check its edges.</p>}</div>
     </div>
   </div>
 }

@@ -1,5 +1,6 @@
 import type {Metadata} from 'next';
 import {ArrowUpRight} from 'lucide-react';
+import {WorkbenchNav} from './workbench-nav';
 import {TextureBench} from './texture-bench';
 import {MaterialPacker} from './material-packer';
 import {GlbFit} from './glb-fit';
@@ -8,22 +9,15 @@ export const metadata:Metadata={
   title:'Workbench',
   description:'Free game asset tools for texture transparency, glTF material channel packing and GLB scale and fit. All processing stays in your browser.'
 };
-const tools=[
-  {id:'textures',num:'01',name:'Texture Bench',detail:'Check transparency and pad a decal.'},
-  {id:'materials',num:'02',name:'Material Packer',detail:'Pack three glTF maps into one PNG.'},
-  {id:'props',num:'03',name:'GLB Fit Check',detail:'Check a prop’s size, origin and clearance.'}
-];
 export default function Workbench(){
-  return <main id="main" className="wg-bench wg-workshop">
-    <header>
+  return <main id="main" className="wg-bench wg-workshop wg-workshop-focus">
+    <header className="wg-station-header">
       <p className="eyebrow">WrongGoods / Free game asset tools</p>
       <h1>THE WORKBENCH.</h1>
-      <p>Check the decal. Pack the material. See if the prop fits. Three jobs you can do here before opening your engine.</p>
+      <p>Make the final checks before an asset goes into your engine.</p>
       <p className="wg-bench-privacy">No account. Your files stay in this browser.</p>
     </header>
-    <nav className="wg-tool-index" aria-label="Workbench tools">
-      {tools.map(t=><a key={t.id} href={`#${t.id}`}><span>{t.num}</span><strong>{t.name}</strong><small>{t.detail}</small><span className="wg-tool-index-arrow" aria-hidden="true">↓</span></a>)}
-    </nav>
+    <WorkbenchNav/>
 
     <section className="wg-tool-section" id="textures" aria-labelledby="textures-title">
       <p className="eyebrow">01 / Textures</p><h2 id="textures-title">Texture Bench</h2>
