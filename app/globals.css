@@ -176,3 +176,60 @@ main:not(.owner-page){font-size:var(--wg-type-body);line-height:1.6}
 .wg-fit-result{margin:10px 0 0;color:var(--yellow);font-size:14px}
 @media(max-width:620px){.wg-tool-index{grid-template-columns:1fr}.wg-tool-index a+a{border-left:0;border-top:1px solid #525047}.wg-tool-index a{padding:12px 13px}.wg-mask-row input[type=file]{max-width:100%}}
 .wg-bench-controls .wg-mask-row label[for] .wg-mask-letter{display:inline-grid;margin:0 5px 0 0;color:#fff;font:12px var(--wg-mono);vertical-align:middle}
+
+/* A compact, desktop-first asset station. Native fragment links don't depend on hydration. */
+.wg-workshop-focus{padding-top:clamp(24px,3vw,46px);padding-bottom:54px}
+.wg-workshop-focus .wg-station-header{max-width:none;display:grid;grid-template-columns:minmax(0,1fr) auto;align-items:end;column-gap:28px}
+.wg-workshop-focus .wg-station-header .eyebrow,.wg-workshop-focus .wg-station-header h1{grid-column:1/-1}
+.wg-workshop-focus .wg-station-header h1{font-size:clamp(42px,5.6vw,72px);margin:9px 0 9px}
+.wg-workshop-focus .wg-station-header>p{margin:0}
+.wg-workshop-focus .wg-tool-index{position:sticky;top:104px;z-index:10;margin-top:22px;border:1px solid #4a483c;background:#161613;box-shadow:0 6px 14px #0003}
+.wg-workshop-focus .wg-tool-index a{display:flex;align-items:center;gap:9px;min-height:60px;padding:10px 14px;position:relative}
+.wg-workshop-focus .wg-tool-index a svg{flex:none;color:#aaa79e}.wg-tool-tab-text{display:grid;gap:0;min-width:0}.wg-workshop-focus .wg-tool-index a .wg-tool-tab-text{color:inherit;font:inherit}.wg-tool-tab-text strong{font-size:14px;line-height:1.25}.wg-workshop-focus .wg-tool-index a small{font:12px/1.35 var(--wg-mono);color:#bdb8a9;margin-top:2px}
+.wg-workshop-focus .wg-tool-section{padding:28px 0 18px;scroll-margin-top:66px;border:none}
+.wg-workshop-focus .wg-tool-section h2{margin:3px 0 3px;font-size:clamp(27px,3vw,39px)}.wg-workshop-focus .wg-tool-intro{margin:0;font-size:14px}
+.wg-workshop-focus .wg-bench-tool{margin-top:15px;gap:14px;grid-template-columns:minmax(300px,.78fr) minmax(0,1.22fr);align-items:start}
+.wg-workshop-focus .wg-bench-controls,.wg-workshop-focus .wg-bench-stage{padding:17px;background:#151613}
+.wg-workshop-focus .wg-bench-stage{position:sticky;top:176px}
+.wg-workshop-focus .wg-bench-preview{min-height:clamp(210px,30vw,355px);margin-top:11px}
+.wg-workshop-focus .wg-bench-preview canvas{max-height:min(480px,52vh)}
+.wg-preview-toolbar{display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:8px;font-size:14px}
+.wg-preview-toolbar label,.wg-workshop-focus .wg-tool-actions>label{font:12px var(--wg-mono);margin-right:7px}
+.wg-picker{position:relative;min-height:76px;background:#202119;border:1px dashed #676650;margin:0 0 11px;padding:14px}
+.wg-picker:hover{border-color:var(--yellow)}.wg-picker:focus-within{outline:2px solid var(--yellow);outline-offset:2px}
+.wg-bench-controls .wg-picker label{margin:0;cursor:pointer}
+.wg-bench-controls .wg-picker label[for] span{margin:5px 0 0}
+.wg-bench-controls .wg-picker input[type=file]{opacity:0;position:absolute;inset:0;width:100%;height:100%;margin:0;cursor:pointer;font-size:16px}
+.wg-picker-actions{gap:12px;margin-bottom:9px}.wg-workshop-focus .wg-picker-actions button{min-height:36px}
+.wg-active-file{color:var(--yellow);font:12px/1.5 var(--wg-mono);overflow-wrap:anywhere;margin:8px 0 0}
+.wg-workshop-focus .wg-bench-controls>.wg-active-file{font:12px/1.5 var(--wg-mono);overflow-wrap:anywhere}
+.wg-workshop-focus .wg-bench-controls h3{font-size:23px}
+.wg-workshop-focus .wg-mask-row{grid-template-columns:minmax(0,1fr) auto;gap:5px 8px;position:relative}
+.wg-mask-heading{display:flex;align-items:center;gap:5px;font-size:14px;font-weight:700;min-width:0}
+.wg-bench-controls .wg-mask-row label.wg-mask-pick{grid-column:2;grid-row:1;display:inline-flex;align-items:center;min-height:34px;padding:3px 8px;border:1px solid #5b5848;font-size:12px;cursor:pointer;margin:0;white-space:nowrap}
+.wg-mask-row:focus-within label.wg-mask-pick{outline:2px solid var(--yellow);outline-offset:2px}
+.wg-workshop-focus .wg-mask-row input[type=file]{position:absolute;width:1px;height:1px;opacity:0}
+.wg-workshop-focus .wg-mask-name{grid-row:2;grid-column:1}
+.wg-workshop-focus .wg-mask-row button{grid-row:2;grid-column:2;justify-self:end}
+.wg-workshop-focus .wg-bench-links{border-top:1px solid var(--line);padding-top:15px;margin-top:22px}
+@supports selector(main:has(section:target)){
+  .wg-workshop-focus:not(:has(.wg-tool-section:target)) .wg-tool-section:not(#textures),
+  .wg-workshop-focus:has(.wg-tool-section:target) .wg-tool-section:not(:target){display:none}
+  .wg-workshop-focus:not(:has(.wg-tool-section:target)) .wg-tool-index a[href="#textures"],
+  .wg-workshop-focus:has(#textures:target) .wg-tool-index a[href="#textures"],
+  .wg-workshop-focus:has(#materials:target) .wg-tool-index a[href="#materials"],
+  .wg-workshop-focus:has(#props:target) .wg-tool-index a[href="#props"]{background:#27291b;box-shadow:inset 0 -3px var(--yellow)}
+  .wg-workshop-focus:not(:has(.wg-tool-section:target)) .wg-tool-index a[href="#textures"] svg,
+  .wg-workshop-focus:has(#textures:target) .wg-tool-index a[href="#textures"] svg,
+  .wg-workshop-focus:has(#materials:target) .wg-tool-index a[href="#materials"] svg,
+  .wg-workshop-focus:has(#props:target) .wg-tool-index a[href="#props"] svg{color:var(--yellow)}
+}
+@media(max-width:760px){
+  .wg-workshop-focus .wg-station-header{display:block}.wg-workshop-focus .wg-station-header .wg-bench-privacy{margin-top:5px}
+  .wg-workshop-focus .wg-tool-index{grid-template-columns:repeat(3,minmax(0,1fr));top:84px;margin-top:17px}
+  .wg-workshop-focus .wg-tool-index a{min-height:64px;flex-direction:column;justify-content:center;align-items:center;text-align:center;gap:4px;padding:7px 3px}
+  .wg-workshop-focus .wg-tool-index a+a{border-top:0;border-left:1px solid #4a483c}
+  .wg-workshop-focus .wg-tool-index strong{font-size:11px}.wg-workshop-focus .wg-tool-index small{display:none}
+  .wg-workshop-focus .wg-bench-tool{grid-template-columns:minmax(0,1fr);gap:10px}
+  .wg-workshop-focus .wg-bench-stage{position:static}
+}
