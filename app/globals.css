@@ -153,3 +153,26 @@ main:not(.owner-page){font-size:var(--wg-type-body);line-height:1.6}
   .contact-strip h2{margin-bottom:14px}
   .site-footer{padding-top:21px}.site-footer-inner,.site-footer-bottom{align-items:flex-start;flex-direction:column;gap:7px}.site-footer-inner{padding-bottom:12px}.site-footer nav{gap:0 17px}.site-footer nav a{min-height:38px}
 }
+
+/* One workbench, three steps in an asset workflow. */
+.wg-tool-index{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));margin-top:30px;border:1px solid #525047;background:#171713}
+.wg-tool-index a{display:grid;grid-template-columns:24px minmax(0,1fr) auto;gap:5px 9px;align-items:baseline;padding:17px 15px}
+.wg-tool-index a+a{border-left:1px solid #525047}.wg-tool-index a:hover{background:#27271c}
+.wg-tool-index a>span{color:var(--yellow);font:12px var(--wg-mono)}
+.wg-tool-index a>small{grid-column:2;font-size:13px;color:#c9c6ba}.wg-tool-index .wg-tool-index-arrow{grid-column:3;grid-row:1}
+.wg-tool-section{padding:clamp(26px,4.5vw,56px) 0;border-bottom:1px solid var(--line);scroll-margin-top:12px}
+.wg-tool-section:last-of-type{border-bottom:0}.wg-tool-section h2{font:400 var(--wg-type-section)/1.07 var(--wg-face);margin:6px 0 9px}.wg-tool-intro,.wg-tool-help{max-width:68ch;color:#c7c4b6}
+.wg-tool-help{font-size:13px;line-height:1.6;margin:12px 0 0}
+.wg-bench-controls h3{font:400 var(--wg-type-subhead)/1.13 var(--wg-face);margin:0 0 8px}
+.wg-mask-stack{margin-top:14px}
+.wg-mask-row{display:grid;grid-template-columns:minmax(0,1fr) auto;align-items:center;column-gap:8px;padding:10px 0;border-top:1px solid #4b4a40}
+.wg-mask-row p{font:12px/1.4 var(--wg-mono);color:#c2beaf;margin:0;overflow-wrap:anywhere;grid-column:1}
+.wg-mask-row input[type=file]{grid-column:1/-1;margin:6px 0}
+.wg-mask-letter{display:inline-grid;place-items:center;width:23px;height:21px;border-radius:2px;background:#7a4742;color:#fff;font:12px var(--wg-mono);margin-right:5px}
+.wg-mask-letter.rough{background:#375c42}.wg-mask-letter.metal{background:#3d5879}
+.wg-tool-actions{display:flex;flex-wrap:wrap;align-items:center;gap:12px}.wg-tool-actions>label{font:12px var(--wg-mono)}
+.wg-tool-actions button[disabled]{opacity:.55;cursor:not-allowed}
+.wg-fit-preview{height:clamp(235px,36vw,440px);margin-top:14px;overflow:hidden;background:#1d201e}.wg-fit-preview:empty{height:140px}.wg-fit-preview canvas{display:block;width:100%;height:100%;touch-action:none}
+.wg-fit-result{margin:10px 0 0;color:var(--yellow);font-size:14px}
+@media(max-width:620px){.wg-tool-index{grid-template-columns:1fr}.wg-tool-index a+a{border-left:0;border-top:1px solid #525047}.wg-tool-index a{padding:12px 13px}.wg-mask-row input[type=file]{max-width:100%}}
+.wg-bench-controls .wg-mask-row label[for] .wg-mask-letter{display:inline-grid;margin:0 5px 0 0;color:#fff;font:12px var(--wg-mono);vertical-align:middle}
