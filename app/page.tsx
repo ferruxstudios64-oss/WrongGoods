@@ -75,8 +75,8 @@ export default function Home(){
     </section>
 
     <section className="wg-tools-teaser" aria-labelledby="tools-heading">
-      <div><p className="eyebrow">04 / Free tools</p><h2 id="tools-heading">THE WORKBENCH.</h2><p>Check a decal’s transparency, pad it to a power-of-two size and export it as a PNG. No upload, no account.</p></div>
-      <a href="/workbench" className="button">Open Texture Bench <ArrowUpRight size={18} aria-hidden="true"/></a>
+      <div><p className="eyebrow">04 / Free tools</p><h2 id="tools-heading">THE WORKBENCH.</h2><p>Check a decal, pack a material or measure a 3D prop. Three free tools, no account or uploads.</p></div>
+      <a href="/workbench" className="button">Open the Workbench <ArrowUpRight size={18} aria-hidden="true"/></a>
     </section>
 
     <section className="wg-release-next" id="upcoming" aria-labelledby="next-heading">
