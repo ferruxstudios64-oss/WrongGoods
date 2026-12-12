@@ -9,9 +9,9 @@ export function Header(){return <>
   <div className="dispatch"><span>WRONGGOODS / INDEPENDENT WORLD-BUILDING ASSET LABEL</span><span>FICTIONAL WORLDS NEED REAL BRANDS.</span></div>
   <header className="header">
     <Link className="brand-link" href="/" aria-label="WrongGoods home"><img className="logo" src="/brand/wronggoods-wordmark-bone.svg" alt="WrongGoods" width="240" height="75"/></Link>
-    <nav aria-label="Main navigation"><Link href="/#available">Available now</Link><Link href="/#upcoming">What’s coming</Link><Link href="/workbench">Free tools</Link><Link href="/about">The label</Link></nav>
+    <nav aria-label="Main navigation"><Link href="/#available">Available now</Link><Link href="/#upcoming">What’s coming</Link><a href="/workbench">Free tools</a><Link href="/about">The label</Link></nav>
     <Link className="order-link" href="/#updates">RELEASE UPDATES</Link>
-    <Sheet><SheetTrigger className="mobile-menu" aria-label="Open menu"><Menu/></SheetTrigger><SheetContent className="!bg-[#0c0c0c] !text-[#eae7da] !border-[#34342f] p-7"><SheetTitle className="!text-[#eae7da]">WrongGoods</SheetTitle><nav className="flex flex-col gap-6 pt-6 text-lg">{[['Available now','/#available'],['What’s coming','/#upcoming'],['Free tools','/workbench'],['The label','/about'],['Licensing','/licence'],['Contact','/contact']].map(([text,href])=><SheetClose asChild key={href}><Link href={href}>{text}</Link></SheetClose>)}</nav></SheetContent></Sheet>
+    <Sheet><SheetTrigger className="mobile-menu" aria-label="Open menu"><Menu/></SheetTrigger><SheetContent className="!bg-[#0c0c0c] !text-[#eae7da] !border-[#34342f] p-7"><SheetTitle className="!text-[#eae7da]">WrongGoods</SheetTitle><nav className="flex flex-col gap-6 pt-6 text-lg">{[['Available now','/#available'],['What’s coming','/#upcoming'],['Free tools','/workbench'],['The label','/about'],['Licensing','/licence'],['Contact','/contact']].map(([text,href])=>href==="/workbench"?<a key={href} href={href}>{text}</a>:<SheetClose asChild key={href}><Link href={href}>{text}</Link></SheetClose>)}</nav></SheetContent></Sheet>
   </header>
 </>}
 
@@ -21,7 +21,7 @@ export function Footer(){return <footer className="site-footer">
       <Link href="/" className="site-footer-wordmark" aria-label="WrongGoods home"><img src="/brand/wronggoods-wordmark-bone.svg" alt="" width="174" height="54"/></Link>
       <p>The wrong goods. <em>In the right hands.</em></p>
     </div>
-    <nav aria-label="Footer navigation" className="site-footer-nav"><Link href="/#available">Available now</Link><Link href="/workbench">Free tools</Link><Link href="/about">The label</Link><Link href="/contact">Contact</Link><a href="https://www.instagram.com/wronggoodsco/" target="_blank" rel="noopener noreferrer">Instagram <ArrowUpRight size={13} aria-hidden="true"/></a></nav>
+    <nav aria-label="Footer navigation" className="site-footer-nav"><Link href="/#available">Available now</Link><a href="/workbench">Free tools</a><Link href="/about">The label</Link><Link href="/contact">Contact</Link><a href="https://www.instagram.com/wronggoodsco/" target="_blank" rel="noopener noreferrer">Instagram <ArrowUpRight size={13} aria-hidden="true"/></a></nav>
   </div>
   <div className="site-footer-bottom"><small>© {new Date().getFullYear()} WrongGoods</small><nav aria-label="Policies"><Link href="/licence">Licensing</Link><Link href="/terms">Terms</Link><Link href="/refunds">Refunds</Link><Link href="/privacy">Privacy</Link></nav></div>
 </footer>}
