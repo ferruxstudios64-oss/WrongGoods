@@ -89,13 +89,18 @@ export function GlbFit(){
         const camera=new T.PerspectiveCamera(39,1,Math.max(.0001,span/1000),span*100+center.length());
         camera.position.copy(center).add(new T.Vector3(.86,.55,1.60).multiplyScalar(span));
         const orbit=new OrbitControls(camera,renderer.domElement);orbit.target.copy(center);orbit.enableDamping=true;orbit.enablePan=true;orbit.update();
-        renderer.setAnimationLoop(()=>{orbit.update();renderer.render(scene,camera)});
+        let visible=false;
+        const watcher=new IntersectionObserver(([entry])=>{
+          visible=Boolean(entry?.isIntersecting);
+          renderer.setAnimationLoop(visible?()=>{orbit.update();renderer.render(scene,camera)}:null);
+        });
+        watcher.observe(place);
         const resize=new ResizeObserver(()=>{const w=Math.max(1,place.clientWidth),h=Math.max(1,place.clientHeight);camera.aspect=w/h;camera.updateProjectionMatrix();renderer.setSize(w,h,false)});
         resize.observe(place);
-        disposeAll=()=>{resize.disconnect();orbit.dispose();renderer.setAnimationLoop(null);dispose(scene);renderer.dispose();renderer.domElement.remove()};
+        disposeAll=()=>{watcher.disconnect();resize.disconnect();orbit.dispose();renderer.setAnimationLoop(null);dispose(scene);renderer.dispose();renderer.domElement.remove()};
       }catch(e){
         releaseModel?.();
-        if(!dead)setPreviewError(e instanceof Error?e.message:'Could not preview this GLB.');
+        if(!dead)setPreviewError(e instanceof Error&&/WebGL/i.test(e.message)?'Interactive preview needs WebGL.':e instanceof Error?e.message:'Could not preview this GLB.');
       }
     }
     void render();
@@ -119,11 +124,11 @@ export function GlbFit(){
   return <div className="wg-bench-tool">
     <div className="wg-bench-controls" onDragOver={e=>e.preventDefault()} onDrop={e=>{e.preventDefault();void choose(e.dataTransfer.files[0])}}>
       <h3>Measure a static prop</h3>
-      <label htmlFor="fit-glb"><strong>Drop a GLB or choose a file</strong><span>Self-contained glTF 2.0 .glb · up to 24 MiB</span></label>
-      <input id="fit-glb" type="file" accept=".glb,model/gltf-binary" disabled={busy} onChange={e=>{void choose(e.currentTarget.files?.[0]);e.currentTarget.value=''}}/>
-      <button type="button" className="text-link" onClick={demo} disabled={busy}>Try the Goods In model</button>
+      <div className="wg-picker"><label htmlFor="fit-glb"><strong>{model?'Replace model':'Choose a GLB'}</strong><span>or drop it here · self-contained glTF 2.0 · up to 24 MiB</span></label>
+      <input id="fit-glb" type="file" accept=".glb,model/gltf-binary" disabled={busy} onChange={e=>{void choose(e.currentTarget.files?.[0]);e.currentTarget.value=''}}/></div>
+      <div className="wg-tool-actions wg-picker-actions"><button type="button" className="text-link" onClick={demo} disabled={busy}>Try the Goods In model</button>{model&&<button type="button" className="text-link" disabled={busy} onClick={()=>{setModel(null);setStats(null);setError('');setPreviewError('')}}>Clear model</button>}</div>
       {error&&<p role="alert" className="wg-bench-error">{error}</p>}
-      <p role="status">{busy?'Reading model…':model?model.name:''}</p>
+      <p className="wg-active-file" role="status">{busy?'Reading model…':model?model.name:''}</p>
       {calc&&<dl className="wg-bench-spec"><div><dt>Width X</dt><dd>{mm(calc.size[0])} mm</dd></div><div><dt>Height Y</dt><dd>{mm(calc.size[1])} mm</dd></div><div><dt>Depth Z</dt><dd>{mm(calc.size[2])} mm</dd></div><div><dt>Mesh nodes</dt><dd>{calc.meshes}</dd></div><div><dt>Min from origin</dt><dd>{calc.min.map(mm).join(', ')} mm (X, Y, Z)</dd></div></dl>}
       <p className="wg-tool-help">Measurements use the exported default scene with transforms applied. The yellow dot is scene origin (0, 0, 0), not a game engine’s imported pivot.</p>
     </div>
