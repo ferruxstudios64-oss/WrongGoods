@@ -45,6 +45,7 @@ export default function Workbench(){
       <WearBench/>
     </section>
     <aside className="wg-bench-links">
+      <p>Wear Bench is exclusive to the original Wear Ready GLBs in <a href="https://wronggoods.itch.io/trade-units?utm_source=wronggoods.com&amp;utm_medium=referral&amp;utm_campaign=trade_units&amp;utm_content=workbench">Trade Units</a>. Choose a finish and export an independent GLB.</p>
       <p>Take the example into your engine. The <a href="https://wronggoods.itch.io/british-depot-signs?utm_source=wronggoods.com&amp;utm_medium=referral&amp;utm_campaign=british_depot_signs&amp;utm_content=workbench">free Goods In sample on itch.io</a> includes the matching GLB and PNG under <strong>Download demo</strong>.</p>
       {/* eslint-disable-next-line @next/next/no-html-link-for-pages -- Use a browser-native link rather than the site router. */}
       <a href="/#available" className="text-link">Back to the depot pack <ArrowUpRight size={14} aria-hidden="true"/></a>
