@@ -1,19 +1,21 @@
 'use client';
 import Link from 'next/link';
 import {useEffect,useState} from 'react';
-import {ArrowUpRight,Search,Menu,X} from 'lucide-react';
-import {Sheet,SheetContent,SheetTitle,SheetTrigger,SheetClose} from '@/components/ui/sheet';
+import {ArrowUpRight,Search,X} from 'lucide-react';
+import {usePathname} from 'next/navigation';
 import {categories,type Product,purchasable} from '@/lib/catalog';
 
-export function Header(){return <>
-  <div className="dispatch"><span>WRONGGOODS / INDEPENDENT WORLD-BUILDING ASSET LABEL</span><span>FICTIONAL WORLDS NEED REAL BRANDS.</span></div>
-  <header className="header">
-    <Link className="brand-link" href="/" aria-label="WrongGoods home"><img className="logo" src="/brand/wronggoods-wordmark-bone.svg" alt="WrongGoods" width="240" height="75"/></Link>
-    <nav aria-label="Main navigation"><Link href="/#available">Available now</Link><Link href="/#upcoming">What’s coming</Link><a href="/workbench">Free tools</a><Link href="/about">The label</Link></nav>
-    <Link className="order-link" href="/#updates">RELEASE UPDATES</Link>
-    <Sheet><SheetTrigger className="mobile-menu" aria-label="Open menu"><Menu/></SheetTrigger><SheetContent className="!bg-[#0c0c0c] !text-[#eae7da] !border-[#34342f] p-7"><SheetTitle className="!text-[#eae7da]">WrongGoods</SheetTitle><nav className="flex flex-col gap-6 pt-6 text-lg">{[['Available now','/#available'],['What’s coming','/#upcoming'],['Free tools','/workbench'],['The label','/about'],['Licensing','/licence'],['Contact','/contact']].map(([text,href])=>href==="/workbench"?<a key={href} href={href}>{text}</a>:<SheetClose asChild key={href}><Link href={href}>{text}</Link></SheetClose>)}</nav></SheetContent></Sheet>
-  </header>
-</>}
+export function Header(){
+  const pathname=usePathname();
+  const items=[['Home','/'],['Store','/store'],['Workbench','/workbench'],['Field Notes','/field-notes']];
+  return <>
+  <div className="dispatch"><span className="dispatch-brand">WRONGGOODS / INDEPENDENT ASSET LABEL</span><span>REAL BRANDS FOR FAKE PLACES.</span></div>
+  <header className="header wg-studio-header">
+    <Link href="/" aria-label="WrongGoods home"><img className="logo" src="/brand/wronggoods-wordmark-bone.svg" alt="WrongGoods" width="142" height="44"/></Link>
+    <nav aria-label="Main navigation">{items.map(([name,href])=><Link key={href} href={href} aria-current={(href==='/'?pathname==='/':pathname.startsWith(href))?'page':undefined}>{name}</Link>)}</nav>
+    <Link className="order-link" href="/updates">Release updates</Link>
+  </header></>;
+}
 
 export function Footer(){return <footer className="site-footer">
   <div className="site-footer-inner">
@@ -21,7 +23,7 @@ export function Footer(){return <footer className="site-footer">
       <Link href="/" className="site-footer-wordmark" aria-label="WrongGoods home"><img src="/brand/wronggoods-wordmark-bone.svg" alt="" width="174" height="54"/></Link>
       <p>The wrong goods. <em>In the right hands.</em></p>
     </div>
-    <nav aria-label="Footer navigation" className="site-footer-nav"><Link href="/#available">Available now</Link><a href="/workbench">Free tools</a><Link href="/about">The label</Link><Link href="/contact">Contact</Link><a href="https://www.instagram.com/wronggoodsco/" target="_blank" rel="noopener noreferrer">Instagram <ArrowUpRight size={13} aria-hidden="true"/></a></nav>
+    <nav aria-label="Footer navigation" className="site-footer-nav"><Link href="/store">Store</Link><a href="/workbench">Workbench</a><Link href="/field-notes">Field Notes</Link><Link href="/about">The label</Link><Link href="/contact">Contact</Link><a href="https://www.instagram.com/wronggoodsco/" target="_blank" rel="noopener noreferrer">Instagram <ArrowUpRight size={13} aria-hidden="true"/></a></nav>
   </div>
   <div className="site-footer-bottom"><small>© {new Date().getFullYear()} WrongGoods</small><nav aria-label="Policies"><Link href="/licence">Licensing</Link><Link href="/terms">Terms</Link><Link href="/refunds">Refunds</Link><Link href="/privacy">Privacy</Link></nav></div>
 </footer>}

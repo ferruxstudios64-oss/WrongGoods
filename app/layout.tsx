@@ -1,5 +1,6 @@
 import type { Metadata } from 'next';
 import './globals.css';
+import './studio.css';
 import { Header, Footer } from '@/app/storefront-ui';
 
 export const metadata:Metadata={
