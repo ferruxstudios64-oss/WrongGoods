@@ -15,10 +15,10 @@ export default function Workbench(){
     <header className="wg-station-header">
       <p className="eyebrow">WrongGoods / Free game asset tools</p>
       <h1>THE WORKBENCH.</h1>
-      <p>Make the final checks before an asset goes into your engine.</p>
+      <p>Four browser tools to check and prepare game assets.</p>
       <p className="wg-bench-privacy">No account. Your files stay in this browser.</p>
     </header>
-    <WorkbenchNav/>
+    <div className="wg-station-layout"><WorkbenchNav/><div className="wg-station-content">
 
     <section className="wg-tool-section" id="textures" aria-labelledby="textures-title">
       <p className="eyebrow">01 / Textures</p><h2 id="textures-title">Texture Bench</h2>
@@ -44,11 +44,12 @@ export default function Workbench(){
       <p className="wg-tool-intro">Same asset. Different history. Exclusive to WrongGoods Wear Ready models. Choose an authored condition and export a standalone GLB.</p>
       <WearBench/>
     </section>
+    </div></div>
     <aside className="wg-bench-links">
       <p>Wear Bench is exclusive to the original Wear Ready GLBs in <a href="https://wronggoods.itch.io/trade-units?utm_source=wronggoods.com&amp;utm_medium=referral&amp;utm_campaign=trade_units&amp;utm_content=workbench">Trade Units</a>. Choose a finish and export an independent GLB.</p>
       <p>Take the example into your engine. The <a href="https://wronggoods.itch.io/british-depot-signs?utm_source=wronggoods.com&amp;utm_medium=referral&amp;utm_campaign=british_depot_signs&amp;utm_content=workbench">free Goods In sample on itch.io</a> includes the matching GLB and PNG under <strong>Download demo</strong>.</p>
       {/* eslint-disable-next-line @next/next/no-html-link-for-pages -- Use a browser-native link rather than the site router. */}
-      <a href="/#available" className="text-link">Back to the depot pack <ArrowUpRight size={14} aria-hidden="true"/></a>
+      <a href="/store" className="text-link">Browse the asset packs <ArrowUpRight size={14} aria-hidden="true"/></a>
     </aside>
   </main>
 }
