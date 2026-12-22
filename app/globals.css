@@ -233,3 +233,16 @@ main:not(.owner-page){font-size:var(--wg-type-body);line-height:1.6}
   .wg-workshop-focus .wg-bench-tool{grid-template-columns:minmax(0,1fr);gap:10px}
   .wg-workshop-focus .wg-bench-stage{position:static}
 }
+
+/* Fourth Workbench station: authored asset conditions (local only). */
+.wg-workshop-focus .wg-tool-index{grid-template-columns:repeat(4,minmax(0,1fr))}
+.wg-workshop-focus:has(#wear:target) .wg-tool-index a[href="#wear"]{background:#27291b;box-shadow:inset 0 -3px var(--yellow)}
+.wg-workshop-focus:has(#wear:target) .wg-tool-index a[href="#wear"] svg{color:var(--yellow)}
+.wg-wear-choices{display:grid;gap:6px;margin:12px 0}
+.wg-wear-choices button{display:flex;flex-direction:column;text-align:left;padding:12px;background:#20211b;border:1px solid #494a40;color:inherit}
+.wg-wear-choices button[aria-pressed="true"]{border-color:var(--yellow);background:#27291b}
+.wg-wear-choices small{display:block;font-size:12px;color:#bdb8a9}
+.wg-wear-preview{display:grid;place-items:center;min-height:clamp(270px,33vw,450px)}
+.wg-wear-preview p{max-width:25ch;padding:18px;color:#bdb8a9;text-align:center}
+.wg-wear-download{width:100%;margin-top:12px;padding:12px;background:var(--yellow);color:#111;font-weight:700;border:0;cursor:pointer}
+.wg-wear-download:disabled{opacity:.4;cursor:default}
