@@ -4,15 +4,17 @@ import {ArrowDown,ArrowUpRight} from 'lucide-react';
 import {LaunchSignup} from '@/components/customer-forms';
 
 const listing='https://wronggoods.itch.io/british-depot-signs';
+const tradeUnits='https://wronggoods.itch.io/trade-units';
+const tradeUrl=(content:string)=>`${tradeUnits}?utm_source=wronggoods.com&utm_medium=referral&utm_campaign=trade_units&utm_content=${content}`;
 const listingUrl=(content:string)=>`${listing}?utm_source=wronggoods.com&utm_medium=referral&utm_campaign=british_depot_signs&utm_content=${content}`;
 
 export const metadata:Metadata={
-  title:{absolute:'WrongGoods | British Depot Signs and fictional brand assets'},
-  description:'Nine weathered 3D signs for a believable British depot. Try the free Goods In sign or get British Depot Signs Vol. 01 on itch.io. See what WrongGoods is making next.',
+  title:{absolute:'WrongGoods | Keldmere Trade Estate game assets'},
+  description:'British industrial game assets: Trade Units and British Depot Signs, with four free Workbench tools. Build a believable trade estate.',
   alternates:{canonical:'/'},
   openGraph:{
-    title:'WrongGoods | British Depot Signs Vol. 01',
-    description:'Nine 3D signs from one fictional British depot. Available now, with a free Goods In sample.',
+    title:'WrongGoods | Keldmere Trade Estate Series',
+    description:'Four British trade units and nine depot signs. Available now, with a free Goods In sample and the exclusive Wear Bench.',
     url:'/',
     images:[{url:'/images/depot/goods-in.webp',width:960,height:1200,alt:'Goods In at the fictional Keldmere depot before dawn'}]
   }
@@ -29,6 +31,7 @@ export default function Home(){
         <div className="wg-release-actions">
           <a className="button" href={listingUrl('hero_pack')}>Get the pack on itch.io <ArrowUpRight size={18} aria-hidden="true"/></a>
           <a className="text-link" href="#free-sample">Try Goods In free <ArrowDown size={15} aria-hidden="true"/></a>
+          <a className="text-link" href="#trade-units">New: Trade Units <ArrowDown size={15} aria-hidden="true"/></a>
         </div>
         <p className="wg-spec-line">$4.99 USD <span aria-hidden="true">/</span> GLB · PNG · BLENDER</p>
       </div>
@@ -36,6 +39,18 @@ export default function Home(){
         <img src="/images/depot/goods-in.webp" width="960" height="1200" alt="A driver follows the blue Goods In arrow into Keldmere’s rain-soaked yard before dawn." fetchPriority="high"/>
         <figcaption><span>05:42 / Before Six at Keldmere</span><span>AI-assisted campaign still</span></figcaption>
       </figure>
+    </section>
+
+    <section id="trade-units" className="wg-release-manifest" aria-labelledby="trade-units-heading">
+      <div className="wg-pack-copy">
+        <p className="eyebrow">Available now / Keldmere Trade Estate Series</p>
+        <h2 id="trade-units-heading">TRADE UNITS.</h2>
+        <p>Four ready-built British industrial exteriors, 21 modular parts and three individually authored conditions per building. Same asset. Different history.</p>
+        <dl><div><dt>04</dt><dd>Ready-built buildings, full and compact GLB</dd></div><div><dt>21</dt><dd>Individual modular parts</dd></div><div><dt>03</dt><dd>Wear Ready conditions per building</dd></div></dl>
+        <p className="wg-detail">$8.99 USD / GLB · BLENDER · GODOT 4.8 PRACTICE YARD. Includes editable sources and scan-derived PBR materials. The Wear Bench accepts original WrongGoods Wear Ready GLBs only.</p>
+        <div className="wg-release-actions"><a href={tradeUrl('homepage_pack')} className="button dark">Get Trade Units <ArrowUpRight size={18} aria-hidden="true"/></a><a className="text-link" href="/workbench#wear">Open Wear Bench <ArrowUpRight size={15} aria-hidden="true"/></a></div>
+      </div>
+      <figure className="wg-pack-figure"><img src="/images/trade-units.webp" width="1200" height="783" loading="lazy" alt="Actual slate loading depot and worn teal loading depot from the Trade Units pack in a staged industrial yard."/><figcaption>Actual models / Blender render · stage and separate sign not included</figcaption></figure>
     </section>
 
     <section id="free-sample" className="wg-release-sample" aria-labelledby="sample-heading">
@@ -75,7 +90,7 @@ export default function Home(){
     </section>
 
     <section className="wg-tools-teaser" aria-labelledby="tools-heading">
-      <div><p className="eyebrow">04 / Free tools</p><h2 id="tools-heading">THE WORKBENCH.</h2><p>Check a decal, pack a material or measure a 3D prop. Three free tools, no account or uploads.</p></div>
+      <div><p className="eyebrow">04 / Free tools</p><h2 id="tools-heading">THE WORKBENCH.</h2><p>Check a decal, pack a material, measure a 3D prop or choose a condition on a WrongGoods Wear Ready model. Four free tools, no account or uploads.</p></div>
       <a href="/workbench" className="button">Open the Workbench <ArrowUpRight size={18} aria-hidden="true"/></a>
     </section>
 
