@@ -1,11 +1,12 @@
 'use client';
 import {useSyncExternalStore} from 'react';
-import {Box, Image, Layers3} from 'lucide-react';
+import {Box, Image, Layers3, SlidersHorizontal} from 'lucide-react';
 
 const tools=[
   {id:'textures',name:'Texture Bench',detail:'Alpha & padding',icon:Image},
   {id:'materials',name:'Material Packer',detail:'glTF ORM maps',icon:Layers3},
-  {id:'props',name:'GLB Fit Check',detail:'Scale & clearance',icon:Box}
+  {id:'props',name:'GLB Fit Check',detail:'Scale & clearance',icon:Box},
+  {id:'wear',name:'Wear Bench',detail:'Asset conditions',icon:SlidersHorizontal}
 ];
 const subscribe=(fn:()=>void)=>{window.addEventListener('hashchange',fn);return()=>window.removeEventListener('hashchange',fn)};
 const server=()=> 'textures';

@@ -3,11 +3,12 @@ import {ArrowUpRight} from 'lucide-react';
 import {WorkbenchNav} from './workbench-nav';
 import {TextureBench} from './texture-bench';
 import {MaterialPacker} from './material-packer';
+import {WearBench} from './wear-bench';
 import {GlbFit} from './glb-fit';
 
 export const metadata:Metadata={
   title:'Workbench',
-  description:'Free game asset tools for texture transparency, glTF material channel packing and GLB scale and fit. All processing stays in your browser.'
+  description:'Free game asset tools for texture transparency, glTF material channel packing GLB scale and fit, and exclusive WrongGoods asset conditions. All processing stays in your browser.'
 };
 export default function Workbench(){
   return <main id="main" className="wg-bench wg-workshop wg-workshop-focus">
@@ -38,6 +39,11 @@ export default function Workbench(){
       <GlbFit/>
     </section>
 
+    <section className="wg-tool-section" id="wear" aria-labelledby="wear-title">
+      <p className="eyebrow">04 / Asset conditions</p><h2 id="wear-title">Wear Bench</h2>
+      <p className="wg-tool-intro">Same asset. Different history. Exclusive to WrongGoods Wear Ready models. Choose an authored condition and export a standalone GLB.</p>
+      <WearBench/>
+    </section>
     <aside className="wg-bench-links">
       <p>Take the example into your engine. The <a href="https://wronggoods.itch.io/british-depot-signs?utm_source=wronggoods.com&amp;utm_medium=referral&amp;utm_campaign=british_depot_signs&amp;utm_content=workbench">free Goods In sample on itch.io</a> includes the matching GLB and PNG under <strong>Download demo</strong>.</p>
       {/* eslint-disable-next-line @next/next/no-html-link-for-pages -- Use a browser-native link rather than the site router. */}
