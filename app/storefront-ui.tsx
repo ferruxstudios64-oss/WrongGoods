@@ -11,9 +11,9 @@ export function Header(){
   return <>
   <div className="dispatch"><span className="dispatch-brand">WRONGGOODS / INDEPENDENT ASSET LABEL</span><span>REAL BRANDS FOR FAKE PLACES.</span></div>
   <header className="header wg-studio-header">
-    <Link href="/" aria-label="WrongGoods home"><img className="logo" src="/brand/wronggoods-wordmark-bone.svg" alt="WrongGoods" width="142" height="44"/></Link>
-    <nav aria-label="Main navigation">{items.map(([name,href])=><Link key={href} href={href} aria-current={(href==='/'?pathname==='/':pathname.startsWith(href))?'page':undefined}>{name}</Link>)}</nav>
-    <Link className="order-link" href="/updates">Release updates</Link>
+    <a href="/" aria-label="WrongGoods home"><img className="logo" src="/brand/wronggoods-wordmark-bone.svg" alt="WrongGoods" width="142" height="44"/></a>
+    <nav aria-label="Main navigation">{items.map(([name,href])=><a key={href} href={href} aria-current={(href==='/'?pathname==='/':pathname.startsWith(href))?'page':undefined}>{name}</a>)}</nav>
+    <a className="order-link" href="/updates">Release updates</a>
   </header></>;
 }
 
