@@ -131,3 +131,6 @@
 .wg-studio .checkout-actions .text-link{font-size:12px}
 .wg-studio .checkout-actions .button{min-height:44px}
 @media(max-width:800px){.wg-studio .checkout-actions{gap:7px;justify-content:flex-end}.wg-studio .checkout-actions .button{font-size:14px;padding:10px 12px}}
+/* Four published catalogue resources: keep the cards aligned without compressing the mobile view. */
+@media(min-width:1100px){.wg-studio .market-grid{grid-template-columns:repeat(4,minmax(0,1fr));gap:19px}.wg-studio .market-grid .cover .cover-title{font-size:clamp(28px,2.9vw,42px)}.wg-studio .market-grid .cover{padding:12px 12px 10px}.wg-studio .market-grid .cover-upper,.wg-studio .market-grid .cover-bottom{font-size:9px}}
+@media(min-width:801px) and (max-width:1099px){.wg-studio .market-grid{grid-template-columns:repeat(2,minmax(0,1fr))}}
