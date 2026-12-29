@@ -134,3 +134,21 @@
 /* Four published catalogue resources: keep the cards aligned without compressing the mobile view. */
 @media(min-width:1100px){.wg-studio .market-grid{grid-template-columns:repeat(4,minmax(0,1fr));gap:19px}.wg-studio .market-grid .cover .cover-title{font-size:clamp(28px,2.9vw,42px)}.wg-studio .market-grid .cover{padding:12px 12px 10px}.wg-studio .market-grid .cover-upper,.wg-studio .market-grid .cover-bottom{font-size:9px}}
 @media(min-width:801px) and (max-width:1099px){.wg-studio .market-grid{grid-template-columns:repeat(2,minmax(0,1fr))}}
+
+/* Five released stock resources, retaining readable cards at each width. */
+@media(min-width:1100px) and (max-width:1299px){.wg-studio .market-grid{grid-template-columns:repeat(3,minmax(0,1fr));gap:19px}}
+@media(min-width:1300px){.wg-studio .market-grid{grid-template-columns:repeat(5,minmax(0,1fr));gap:15px}.wg-studio .market-grid .cover .cover-title{font-size:clamp(26px,2.15vw,34px)}.wg-studio .market-grid .cover{padding:11px 10px 9px}.wg-studio .market-grid .cover-upper,.wg-studio .market-grid .cover-bottom{font-size:8px}}
+.wg-studio .hardware-cover .cover-image{object-position:center center}
+.wg-studio .hardware-inventory{margin:28px 0 36px;scroll-margin-top:24px}
+.wg-studio .hardware-inventory>.quiet{margin:0 0 16px}
+.wg-studio .hardware-inventory-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:1px;background:var(--line);border:1px solid var(--line)}
+.wg-studio .hardware-inventory-grid article{padding:17px;background:var(--panel);min-width:0}
+.wg-studio .hardware-inventory-grid h3{font-size:16px;margin:5px 0;line-height:1.3}
+.wg-studio .hardware-inventory-grid p,.wg-studio .hardware-inventory-grid small{font-size:13px;color:var(--muted)}
+@media(max-width:800px){.wg-studio .hardware-inventory-grid{grid-template-columns:repeat(2,minmax(0,1fr))}.wg-studio .hardware-inventory-grid article{padding:13px}.wg-studio .hardware-inventory-grid h3{font-size:15px}}
+@media(max-width:365px){.wg-studio .hardware-inventory-grid{grid-template-columns:1fr}}
+@media(min-width:1300px){.wg-studio .market-grid .cover{aspect-ratio:1.10}}
+.wg-studio .hardware-cover .cover-image{object-fit:contain;background:#7c7e74}
+.wg-studio .hardware-inventory-grid{background:transparent;border:0;gap:1px}
+.wg-studio .hardware-inventory-grid article{outline:1px solid var(--line);outline-offset:-1px}
+@media(max-width:520px){.wg-studio .filters{gap:5px}.wg-studio .filters button{padding:10px 8px;font-size:12px}}
