@@ -7,7 +7,7 @@ export function StoreCatalogue(){
  const count=countMatches(filter,query);
  return <>
   <div className="searchbar">
-   <div className="filters" aria-label="Filter packs">{[['all','All goods'],['buildings','Buildings'],['signage','Signage'],['free','Free']].map(([id,name])=><button key={id} type="button" aria-pressed={filter===id} onClick={()=>setFilter(id)}>{name}</button>)}</div>
+   <div className="filters" aria-label="Filter packs">{[['all','All goods'],['buildings','Buildings'],['signage','Signage'],['props','Props'],['free','Free']].map(([id,name])=><button key={id} type="button" aria-pressed={filter===id} onClick={()=>setFilter(id)}>{name}</button>)}</div>
    <input type="search" value={query} onChange={e=>setQuery(e.target.value)} aria-label="Search the goods" placeholder="Search the goods"/>
   </div>
   <div className="market-section"><div><span className="label">Series</span><h2>Keldmere Trade Estate.</h2></div><span className="label" aria-live="polite">{count} {count===1?'resource':'resources'}</span></div>
@@ -73,7 +73,7 @@ export function ModelInspector(){
  </section>;
 }
 
-export function CheckoutButton({slug,price}: {slug:'trade-units'|'british-depot-signs';price:string}){
+export function CheckoutButton({slug,price}: {slug:'trade-units'|'british-depot-signs'|'yard-hardware';price:string}){
  const campaign=slug.replaceAll('-','_');
  const url='https://wronggoods.itch.io/'+slug;
  const params='?utm_source=wronggoods.com&utm_medium=referral&utm_campaign='+campaign+'&utm_content=product_checkout';
